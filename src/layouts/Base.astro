@@ -1,0 +1,110 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  schema?: object;
+}
+
+const { title, description, canonical, schema } = Astro.props;
+const siteUrl = 'https://www.kerstpakketten2026.nl';
+const fullCanonical = canonical ?? siteUrl + Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={fullCanonical} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={fullCanonical} />
+  <meta property="og:site_name" content="Kerstpakketten2026.nl" />
+  <meta property="og:locale" content="nl_NL" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Structured data -->
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+  <!-- Speakable for AI engines -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Kerstpakketten2026.nl",
+    "url": siteUrl,
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", ".hero p", ".speakable"]
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": siteUrl + "/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  })} />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Kerstpakketten<span>2026</span>.nl</a>
+      <nav>
+        <a href="/">Overzicht</a>
+        <a href="/kerstpakketten-budget-2026">Per budget</a>
+        <a href="/kerstpakketten-trends-2026">Trends 2026</a>
+        <a href="/kerstpakketten-zakelijk-2026">Zakelijk</a>
+        <a href="/kerstpakketten-aanbieders">Aanbieders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>
+        <h4>Kerstpakketten2026.nl</h4>
+        <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">Onafhankelijke gids voor de beste kerstpakketten van 2026. Wij vergelijken zodat jij de beste keuze maakt.</p>
+      </div>
+      <div>
+        <h4>Populaire pagina's</h4>
+        <a href="/">Beste kerstpakketten 2026</a>
+        <a href="/kerstpakketten-budget-2026">Kerstpakketten per budget</a>
+        <a href="/kerstpakketten-zakelijk-2026">Zakelijke kerstpakketten</a>
+        <a href="/kerstpakketten-trends-2026">Trends & inspiratie</a>
+      </div>
+      <div>
+        <h4>Aanbieders</h4>
+        <a href="https://www.origineelpakket.nl" target="_blank" rel="noopener sponsored">OrigineelPakket.nl</a>
+        <a href="https://www.bol.com" target="_blank" rel="noopener sponsored">Bol.com</a>
+        <a href="https://www.kerstpakkettenplaza.nl" target="_blank" rel="noopener sponsored">KerstpakkettenPlaza.nl</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 Kerstpakketten2026.nl — Alle prijzen zijn indicatief</span>
+        <span>Deze site bevat gesponsorde links naar aanbieders</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

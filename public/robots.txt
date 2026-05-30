@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.kerstpakketten2026.nl/sitemap-index.xml
